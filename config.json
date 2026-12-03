@@ -1,5 +1,5 @@
 {
-    "raw": "/network/iss/cenir/analyse/meeg/BRAINLIFE/datasets/raw2.fif",
+    "raw": "/path/to/sub-01_task-example_raw.fif",
     "montage": "GSN-HydroCel-257",
     "rename_channels": "Cz-E257"
 }
