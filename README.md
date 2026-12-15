@@ -21,7 +21,7 @@ Builds the chosen montage with `mne.channels.make_standard_montage`, optionally 
 | | |
 |---|---|
 | **Inputs** | `neuro/meeg/mne/raw` |
-| **Outputs** | `neuro/meeg/mne/raw` · `generic/image/png` · `report/html` |
+| **Outputs** | `neuro/meeg/mne/raw` · `report/html` |
 | **Container** | `brainlifemeeg/mne:1.12.1` |
 | **Resources** | 1 CPU · 10 GB memory · 0.25 h walltime |
 | **Run it** | [doi.org/10.25663/brainlife.app.769](https://doi.org/10.25663/brainlife.app.769) |
@@ -37,7 +37,7 @@ Builds the chosen montage with `mne.channels.make_standard_montage`, optionally 
 | Output | Datatype | Description |
 |---|---|---|
 | `out_dir` | `neuro/meeg/mne/raw` (tag `with_montage`) | Raw data with channel positions from the montage (`raw.fif`). |
-| `out_figs` | `generic/image/png` | Electrode-position plot (`montage.png`) and power spectral density plot (`psd.png`). |
+| `out_figs` | — | Electrode-position plot (`montage.png`) and power spectral density plot (`psd.png`); not archived, shown in `product.json`. |
 | `out_report` | `report/html` | HTML QC report (`report.html`). |
 
 <details>
@@ -56,7 +56,7 @@ Builds the chosen montage with `mne.channels.make_standard_montage`, optionally 
 
 ### On brainlife.io
 
-Open the App at [doi.org/10.25663/brainlife.app.769](https://doi.org/10.25663/brainlife.app.769), choose a `neuro/meeg/mne/raw` dataset from your project as the `raw` input, set `montage` (and, if needed, `rename_channels`) and press **Execute**. The results are saved to your project as `neuro/meeg/mne/raw` (tag `with_montage`), `generic/image/png` and `report/html`.
+Open the App at [doi.org/10.25663/brainlife.app.769](https://doi.org/10.25663/brainlife.app.769), choose a `neuro/meeg/mne/raw` dataset from your project as the `raw` input, set `montage` (and, if needed, `rename_channels`) and press **Execute**. The results are saved to your project as `neuro/meeg/mne/raw` (tag `with_montage`) and `report/html`; the figures are shown on the process page.
 
 ### Locally
 
