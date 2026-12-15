@@ -41,8 +41,7 @@ from brainlife_utils import (
     create_product_json,
     add_info_to_product,
     add_raw_info_to_product,
-    add_image_to_product,
-    save_figure_with_base64
+    add_image_to_product
 )
 
 # Set up matplotlib for headless execution
@@ -84,10 +83,10 @@ plt.title(f'Electrode Montage: {montage_name}')
 raw.plot_sensors(show_names=True, axes=axs)
 plt.tight_layout()
 
-# Save figure with base64 encoding
+# Save the full-resolution figure
 montage_fig_path = os.path.join('out_figs', 'montage.png')
-montage_base64 = save_figure_with_base64(fig, montage_fig_path, 
-                                         dpi_file=150, dpi_base64=80)
+fig.savefig(montage_fig_path, dpi=150, bbox_inches='tight')
+plt.close(fig)
 
 # == CREATE PSD PLOT ==
 print("Computing PSD and generating report...", flush=True)
@@ -132,8 +131,8 @@ add_raw_info_to_product(product_items, raw)
 montage_msg = f"Electrode montage '{montage_name}' successfully applied"
 add_info_to_product(product_items, montage_msg, msg_type='success')
 
-# Add montage figure with base64 data
-add_image_to_product(product_items, 'Electrode Montage', base64_data=montage_base64)
+# Add montage figure
+add_image_to_product(product_items, 'Electrode Montage', filepath=montage_fig_path)
 
 # Add PSD plot if it exists
 psd_image_path = os.path.join('out_figs', 'psd.png')
