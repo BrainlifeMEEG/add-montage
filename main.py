@@ -119,7 +119,7 @@ report.add_html(title='Channels', html=channel_info_html)
 raw.save(os.path.join('out_dir', 'raw.fif'), overwrite=True)
 
 print("Saving report...", flush=True)
-report.save(os.path.join('out_report', 'report.html'), overwrite=True, verbose=False)
+report.save(os.path.join('out_report', 'report.html'), overwrite=True, verbose=False, open_browser=False)
 
 # == CREATE PRODUCT JSON ==
 product_items = []
